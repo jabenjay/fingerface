@@ -54,7 +54,7 @@ class XposedHandler : XposedModule() {
             hook(getSystemService)
                 .setExceptionMode(ExceptionMode.PROTECTIVE)
                 .intercept { chain ->
-                    if (chain.getArg(0)?.toString() == Context.FINGERPRINT_SERVICE) {
+                    if (chain.getArg(0)?.toString() == "fingerprint") {
                         MyFingerprintManager(chain.thisObject as Context) { isConfirmationRequired() }
                     } else {
                         chain.proceed()

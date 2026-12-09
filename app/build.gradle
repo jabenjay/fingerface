@@ -46,4 +46,5 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'io.github.libxposed:service:102.0.0'
     compileOnly 'io.github.libxposed:api:102.0.0'
+    compileOnly project(':framework-stubs')
 }
