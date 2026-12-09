@@ -228,7 +228,7 @@ class XposedHandler : XposedModule() {
         const val PREF_NAME = "xposed_prefs"
         private const val SYSTEMUI_PACKAGE = "com.android.systemui"
         private const val STATE_PENDING_CONFIRMATION = 5
-        private const val CONFIRM_PAY_TEXT = "确认支付"
+        private const val CONFIRM_PAY_TEXT = "确认继续"
         private val IGNORED_PACKAGES = setOf(
             "android",
             "com.android.settings"
