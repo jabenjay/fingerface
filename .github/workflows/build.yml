@@ -21,7 +21,19 @@ jobs:
         run: |
           SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
           yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" "platforms;android-37"
+          PKG=$("$SDKMANAGER" --list 2>/dev/null | grep -oE 'platforms;android-37[^[:space:]]*' | head -n 1 || true)
+          if [ -z "$PKG" ]; then
+            PKG=$("$SDKMANAGER" --list --channel=3 2>/dev/null | grep -oE 'platforms;android-37[^[:space:]]*' | head -n 1 || true)
+          fi
+          TARGET_PKG="${PKG:-platforms;android-37.0}"
+          echo "Installing SDK package: $TARGET_PKG"
+          "$SDKMANAGER" "$TARGET_PKG" --channel=3
+          if [ ! -d "$ANDROID_HOME/platforms/android-37" ]; then
+            FOUND_DIR=$(find "$ANDROID_HOME/platforms" -maxdepth 1 -type d -name 'android-37*' | head -n 1 || true)
+            if [ -n "$FOUND_DIR" ]; then
+              ln -s "$FOUND_DIR" "$ANDROID_HOME/platforms/android-37"
+            fi
+          fi
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
