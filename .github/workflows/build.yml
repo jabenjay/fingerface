@@ -1,8 +1,6 @@
 name: Build Fingerface APK
 
 on:
-  push:
-    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
@@ -18,6 +16,12 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+
+      - name: Install Android SDK Platform 37
+        run: |
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-37"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
