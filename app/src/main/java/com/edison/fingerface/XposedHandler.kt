@@ -123,7 +123,8 @@ class XposedHandler : XposedModule() {
                 }
                 if (isHideConfirmIconEnabled()) {
                     (iconViewField.get(target) as? View)?.apply {
-                        visibility = View.GONE
+                        alpha = 0f
+                        visibility = View.INVISIBLE
                     }
                 }
             }
@@ -182,24 +183,39 @@ class XposedHandler : XposedModule() {
                     val iconId = res.getIdentifier("biometric_icon", "id", SYSTEMUI_PACKAGE)
                         .takeIf { it != 0 } ?: 0x7f0a01d7
 
+                    val titleId = res.getIdentifier("title", "id", SYSTEMUI_PACKAGE)
+                        .takeIf { it != 0 } ?: 0x7f0a0f37
+                    val titleView = rootView.findViewById<TextView>(titleId)
                     val confirmBtn = rootView.findViewById<Button>(confirmId)
                     val iconView = rootView.findViewById<View>(iconId)
 
-                    if (confirmBtn != null) {
-                        val syncUi = {
-                            if (confirmBtn.visibility == View.VISIBLE) {
-                                if (isRenameConfirmBtnEnabled() && confirmBtn.text?.toString() != CONFIRM_PAY_TEXT) {
-                                    confirmBtn.text = CONFIRM_PAY_TEXT
-                                }
-                                if (isHideConfirmIconEnabled() && iconView != null && iconView.visibility != View.GONE) {
-                                    iconView.visibility = View.GONE
+                    val syncUi = {
+                        if (titleView != null) {
+                            val titleStr = titleView.text?.toString() ?: ""
+                            if (titleStr.isBlank() || titleStr == "Fingerface") {
+                                if (titleView.visibility != View.GONE) {
+                                    titleView.visibility = View.GONE
                                 }
                             }
                         }
-                        confirmBtn.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> syncUi() }
-                        iconView?.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> syncUi() }
-                        syncUi()
+                        if (confirmBtn != null && confirmBtn.visibility == View.VISIBLE) {
+                            if (isRenameConfirmBtnEnabled() && confirmBtn.text?.toString() != CONFIRM_PAY_TEXT) {
+                                confirmBtn.text = CONFIRM_PAY_TEXT
+                            }
+                            if (isHideConfirmIconEnabled() && iconView != null) {
+                                if (iconView.alpha != 0f) {
+                                    iconView.alpha = 0f
+                                }
+                                if (iconView.visibility != View.INVISIBLE) {
+                                    iconView.visibility = View.INVISIBLE
+                                }
+                            }
+                        }
                     }
+                    titleView?.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> syncUi() }
+                    confirmBtn?.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> syncUi() }
+                    iconView?.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> syncUi() }
+                    syncUi()
                     result
                 }
         }.onFailure {

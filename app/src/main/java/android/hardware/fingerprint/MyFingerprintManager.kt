@@ -60,7 +60,7 @@ class MyFingerprintManager(
         val callback = MyAuthenticationCallback(legacyCallback)
 
         val biometricPrompt = BiometricPrompt.Builder(context)
-            .setTitle("Fingerface")
+            .setTitle(" ")
             .setNegativeButton(
                 context.getString(android.R.string.cancel),
                 executor
