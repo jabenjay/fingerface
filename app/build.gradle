@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace 'com.edison.fingerface'
-    compileSdk 34
+    compileSdk 37
 
     defaultConfig {
         applicationId "com.edison.fingerface"
@@ -44,6 +44,6 @@ android {
 
 dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'io.github.libxposed:service:102.0.1'
+    implementation 'io.github.libxposed:service:102.0.0'
     compileOnly 'io.github.libxposed:api:102.0.0'
 }
