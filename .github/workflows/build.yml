@@ -35,13 +35,11 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build Debug & Release APKs
-        run: ./gradlew assembleDebug assembleRelease
+      - name: Build Signed Release APK
+        run: ./gradlew assembleRelease
 
-      - name: Upload APK artifacts
+      - name: Upload Signed Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: Fingerface-APKs
-          path: |
-            app/build/outputs/apk/debug/*.apk
-            app/build/outputs/apk/release/*.apk
+          name: Fingerface-Release-APK
+          path: app/build/outputs/apk/release/*.apk

@@ -15,12 +15,25 @@ android {
         versionName "2.0.0"
     }
 
+    signingConfigs {
+        release {
+            storeFile file('release.jks')
+            storePassword 'fingerface2026'
+            keyAlias 'fingerface'
+            keyPassword 'fingerface2026'
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+        }
+    }
+
     buildFeatures {
         buildConfig true
     }
 
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
