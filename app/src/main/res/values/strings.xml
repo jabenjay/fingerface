@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Fingerface</string>
+    <string name="app_subtitle">指纹面容 · 生物识别设置</string>
+    <string name="xposed_description">Redirect all calls to FingerprintManager to BiometricPrompt</string>
+
+    <string name="section_auth">认证行为</string>
+    <string name="confirmation_title">二次点击确认</string>
+    <string name="confirmation_desc">识别人脸或指纹成功后，需手动点击确认按钮才完成验证，防止支付误触</string>
+
+    <string name="section_systemui">SystemUI 弹窗优化</string>
+    <string name="hide_icon_title">移除确认页遮挡图标</string>
+    <string name="hide_icon_desc">进入等待确认状态时，自动隐藏覆盖在按钮上方的圆形解锁图标</string>
+    <string name="rename_confirm_title">按钮文案改为“确认支付”</string>
+    <string name="rename_confirm_desc">将系统生物识别弹窗底部的“继续”按钮文字替换为“确认支付”</string>
+
+    <string name="status_connected">已连接 LSPosed 服务（配置实时同步）</string>
+    <string name="status_disconnected">未连接 LSPosed 服务，请在管理器中启用模块并重启</string>
+    <string name="scope_tip">提示：请在 LSPosed 作用域中勾选目标应用以及「系统界面 (com.android.systemui)」，修改即时生效。</string>
+</resources>
